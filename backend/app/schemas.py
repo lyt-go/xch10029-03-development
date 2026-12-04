@@ -29,3 +29,7 @@ class EntryPayload(BaseModel):
 class ActionPayload(BaseModel):
     action: str
     remark: str | None = None
+    # 分期资金看板工作流可选上下文（通用模块忽略）
+    actor: str | None = None
+    amount: float | None = None
+    receipt_no: str | None = None

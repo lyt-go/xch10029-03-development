@@ -201,6 +201,34 @@ h2 {
   outline: 3px solid #ab6e29;
   outline-offset: 3px;
 }
+/* 派生列（来自关联治理期次） */
+.derived-head {
+  background: #eef3ec !important;
+  color: #344e40;
+  white-space: nowrap;
+}
+.derived-tag {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #dce9cc;
+  color: #163e32;
+  font-size: 10px;
+  font-weight: 700;
+  vertical-align: middle;
+}
+.derived-cell {
+  background: #f7faf5;
+  color: #2f5d4c;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.required-mark {
+  color: #b42318;
+  font-style: normal;
+  margin-left: 2px;
+}
 @media (max-width: 720px) {
   .app-shell {
     display: block;

@@ -37,7 +37,9 @@ class Store:
             records = self.read(db, module)
             token = self.active.set((db, module, records))
             try:
-                yield
+                #  yield 出当前模块的内存记录列表：`with store.edit(m) as rows:`
+                #  可直接在同一事务快照上追加/修改，退出时统一写回。
+                yield records
                 db.execute(
                     "UPDATE modules SET records=? WHERE name=?",
                     (json.dumps(records, ensure_ascii=False), module),

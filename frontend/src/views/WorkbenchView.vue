@@ -41,6 +41,9 @@
       <thead>
         <tr>
           <th v-for="column in meta.fields" :key="column">{{ column }}</th>
+          <th v-for="column in derivedFields" :key="`derived-${column}`" class="derived-head" :title="`由关联治理期次实时汇总的派生字段：${column}`">
+            {{ column }}<span class="derived-tag">期次</span>
+          </th>
           <th>当前状态</th>
           <th>可执行动作</th>
         </tr>
@@ -48,6 +51,9 @@
       <tbody>
         <tr v-for="row in rows" :key="String(row.id)" :data-testid="`row-${row.id}`" :data-status="String(row.status)">
           <td v-for="column in meta.fields" :key="column">{{ row[column] ?? '—' }}</td>
+          <td v-for="column in derivedFields" :key="`derived-${column}`" class="derived-cell">
+            {{ formatDerived(row[column]) }}
+          </td>
           <td>{{ row.status }}</td>
           <td class="row-actions">
             <button
@@ -63,7 +69,7 @@
           </td>
         </tr>
         <tr v-if="!rows.length">
-          <td :colspan="meta.fields.length + 2" class="empty-state">
+          <td :colspan="meta.fields.length + derivedFields.length + 2" class="empty-state">
             暂无{{ meta.name }}数据，可先登记{{ meta.entity }}
           </td>
         </tr>
@@ -74,8 +80,8 @@
       <form class="modal" @submit.prevent="submitCreate">
         <h3>登记{{ meta.entity }}</h3>
         <label v-for="field in meta.fields" :key="field" class="create-field">
-          <span>{{ field }}</span>
-          <input v-model="createValues[field]" :data-testid="`create-${field}`" :required="meta.fields.slice(0, 3).includes(field)" />
+          <span>{{ field }}<em v-if="isRequired(field)" class="required-mark">*</em></span>
+          <input v-model="createValues[field]" :data-testid="`create-${field}`" :required="isRequired(field)" />
         </label>
         <div class="page-actions">
           <button class="btn" type="button" @click="showCreate = false">取消</button>
@@ -112,6 +118,16 @@ const total = ref(0)
 const errorMessage = ref('')
 const filters = ref<Record<string, string>>({})
 const filterFields = meta.fields.slice(0, 3)
+const derivedFields = computed<string[]>(() => meta.derivedFields ?? [])
+const requiredFields = meta.requiredFields ?? meta.fields.slice(0, 3)
+function isRequired(field: string): boolean {
+  return requiredFields.includes(field)
+}
+function formatDerived(value: unknown): string {
+  if (value === null || value === undefined || value === '') return '—'
+  if (typeof value === 'number') return Number.isInteger(value) ? String(value) : value.toFixed(1)
+  return String(value)
+}
 const showCreate = ref(false)
 const creating = ref(false)
 const createValues = ref<Record<string, string>>({})

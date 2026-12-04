@@ -14,6 +14,10 @@ export type ModuleMeta = {
   entity: string
   desc: string
   fields: string[]
+  /** 后端实时派生的只读列（如关联治理期次的欠款/额度），表格追加展示，不进登记表单 */
+  derivedFields?: string[]
+  /** 登记表单中必填字段；缺省取 fields 前三个 */
+  requiredFields?: string[]
   statuses: string[]
   actions: string[]
   actionTargets: Record<string, string>

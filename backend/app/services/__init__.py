@@ -16,6 +16,13 @@ from app.services.geology_survey import GeologySurveyService
 from app.services.expert_review import ExpertReviewService
 from app.services.engineering_treat import EngineeringTreatService
 from app.services.fund_allocate import FundAllocateService
+from app.services.fund_phase import (
+    BankReceiptService,
+    EngineeringPhaseService,
+    FundCheckService,
+    FundEventService,
+    FundVoucherModuleService,
+)
 from app.services.drone_survey import DroneSurveyService
 from app.services.satellite_insar import SatelliteInsarService
 from app.services.public_education import PublicEducationService
@@ -36,6 +43,12 @@ SERVICES: dict[str, BaseModuleService] = {
     "expert_review": ExpertReviewService(),
     "engineering_treat": EngineeringTreatService(),
     "fund_allocate": FundAllocateService(),
+    # 分期资金看板领域对象（工作流走 /api/fund-phase/* 专用路由）
+    "engineering_phase": EngineeringPhaseService(),
+    "fund_voucher": FundVoucherModuleService(),
+    "bank_receipt": BankReceiptService(),
+    "fund_check": FundCheckService(),
+    "fund_event": FundEventService(),
     "drone_survey": DroneSurveyService(),
     "satellite_insar": SatelliteInsarService(),
     "public_education": PublicEducationService(),
